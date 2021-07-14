@@ -114,7 +114,7 @@ awk 'BEGIN {print "track autoScale=on"} { if ($1!=chr) { chr=$1; print "variable
 awk '$0 ~ ">" {if (NR > 1) { print c; } c=0; printf substr($0,2,100) "\t"; } $0 !~ ">" {c+=length($0);} END { print c; }' $asm_fa > $asm_fa.sizes
 
 # Convert to bigWig:
-wigToBigWig $dump_output.Wig $asm_fa.sizes $dump_output.bw
+wigToBigWig $dump_output.wig $asm_fa.sizes $dump_output.bw
 ```
 
 The `wigToBigWig` is part of the [UCSC Kent Tools](http://hgdownload.cse.ucsc.edu/admin/exe/).
