@@ -1,8 +1,6 @@
-# Best practices for Merfin
-
 Merfin is a k-mer based tool for variant call filtering, polishing, and assembly evaluation. Provided here are the best-practices with examples from our [paper]().
 
-## 1. Preparing k-mer dbs
+# 1. Preparing k-mer dbs
 Count k-mers from the sequencing reads using Meryl.
 A more detailed description is available at [Merqury](https://github.com/marbl/merqury/wiki/1.-Prepare-meryl-dbs).
 
@@ -21,7 +19,7 @@ meryl histogram reads.meryl > reads.hist
 meryl greater-than 1 reads.meryl output reads.gt1.meryl
 ```
 
-## 2. Genotyping
+# 2. Genotyping
 A small example from HG002 that was described in our [paper]() can be found [here](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=publications/MERFIN_2021/genotyping/) along with a smaller test example.
 
 The variant call sets were submitted to PrecisionFDA challenge II, in which the raw (default) calls were obtained through GATK variant calling pipeline. Variant callings were performed on Illumina reads (ill.vcf) and combined Illumina, HiFi, and ONT reads (multi.vcf). Post-filtered with Merfin are also provided.
@@ -62,7 +60,7 @@ merfin -filter -sequence chr20.fasta.gz   \
 It takes ~1 hour to process the dataset with 24 cpus and ~30 GB of memory.
 Note parallelization takes place per sequence entry (i.e. chromosome, scaffolds or contigs).
 
-## 2. _De novo_ assembly evaluation
+# 3. _De novo_ assembly evaluation
 
 Here, we are taking the intermediate _Archocentrus centrarchus_ genome assembly presented in one of the VGP assemblies we polished as an example.
 
@@ -80,7 +78,7 @@ meryl count k=21 fArcCen1_s4.fasta output fArcCen1_s4.fasta.meryl
 
 This is optional, and the `fArcCen1_s4.fasta.meryl` can be provided as `-seqmers` in the following examples instead of `-sequence`.
 
-### Possible collapse and expansions
+## Possible collapse and expansions
 Dump readK (_K<sub>r</sub>_), asmK (_K<sub>C</sub>_), and _K*_ per bases (k-mers) in the sequence.
 
 ```
@@ -122,7 +120,7 @@ wigToBigWig $dump_output.Wig $asm_fa.sizes $dump_output.bw
 The `wigToBigWig` is part of the [UCSC Kent Tools](http://hgdownload.cse.ucsc.edu/admin/exe/).
 
 
-### K* histogram and QV*
+## K* histogram and QV*
 
 This generates a 0-centered K* histogram for sequence.
 ```
@@ -155,7 +153,7 @@ K-mers found in the assembly: 1984603394
 Missing QV: 28.01
 Merfin QV*: 20.89
 ```
-### K* Completeness
+## K* Completeness
 Compute k-mer completeness using expected copy numbers.
 
 ```
@@ -181,10 +179,10 @@ TOTAL undrcpy: number of kmers under the expected copy number
 COMPLETENESS: completeness
 ```
 
-## 3. Polishing
+# 3. Polishing
 Score each variant, or variants within distance k and their combinations by K*.
 
-### Preparing input .vcf
+## Preparing input vcf
 Merfin expects a proper GT field to be present under the first SAMPLE column.
 
 In this example, we use the output from Arrow. By default, Arrow is missing a GT field, so we added it using [this script](https://github.com/arangrhie/merfin/blob/master/scripts/reformat_arrow/reshape_arrow.sh):
@@ -201,7 +199,7 @@ bcftools view -Oz -i ‘(GT="AA" || GT="Aa")' in.vcf > out.vcf.gz
 
 In addition, spurious variant calls could be removed with low stringency filters, i.e. `QUAL>1`, which will improve computation time, especially in freebayes outputs.
 
-### Polish
+## Polish
 With the input `.vcf` prepared, we are ready to run Merfin:
 ```
 merfin -polish                               \
@@ -235,7 +233,7 @@ merfin -polish                               \
 
 It takes ~1.5 hours to process with 24 cpus and a maximum of 24.3 GB of memory.
 
-### Consensus
+## Consensus
 
 Finally, we can generate a consensus fasta files with `bcftools`:
 ```
