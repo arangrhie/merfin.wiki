@@ -8,7 +8,7 @@ A more detailed description is available at [Merqury](https://github.com/marbl/m
 
 Merfin works best with Illumina reads. If only HiFi reads are available, that could be used as an alternate option however less recommended due to its known [homopolymer or microsatellite repeat sequencing biases](https://doi.org/10.1101/2021.07.02.450803).
 
-After constructing the k-mer db, we recommend excluding k-mers with frequency 1 for computational acceleration and removal of erroneous k-mers.
+After constructing the k-mer db, we recommend excluding k-mers with frequency 1 in high coverage (>30x) sequencing reads for computational acceleration and removal of erroneous k-mers.
 
 ```
 # Construct k-mer db
