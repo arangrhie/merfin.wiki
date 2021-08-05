@@ -239,7 +239,7 @@ Finally, we can generate a consensus fasta files with `bcftools`:
 ```
 bcftools view -Oz test.merfin.vcf > test.merfin.vcf.gz
 bcftools index test.merfin.vcf.gz
-bcftools consensus -H1 --chain -f fArcCen1_s4.fasta test.merfin.vcf.gz > test.merfin.fasta
+bcftools consensus -H1 --chain chain_file.txt -f fArcCen1_s4.fasta test.merfin.vcf.gz > test.merfin.fasta
 ```
 
 And restart the evaluation.
