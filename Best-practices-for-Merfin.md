@@ -194,7 +194,7 @@ Through experiments for haplotype switching, we found the heterozygous calls wer
 
 This can be done with bcftools:
 ```
-bcftools view -Oz -i ‘(GT="AA" || GT="Aa")' in.vcf > out.vcf.gz
+bcftools view -Oz -i '(GT="AA" || GT="Aa")' in.vcf > out.vcf.gz
 ```
 
 In addition, spurious variant calls could be removed with low stringency filters, i.e. `QUAL>1`, which will improve computation time, especially in freebayes outputs.
